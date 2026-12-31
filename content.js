@@ -33,7 +33,7 @@ window.NATIVEEDGE_CONTENT = {
     {
       id: 'promo-amigo',
       accent: 'blue',
-      badge: { es: '25% OFF C/U', en: '25% OFF EACH' },
+      badge: { es: '15% OFF C/U', en: '15% OFF EACH' },
       title: {
         es: 'Promo Amigo (clases en dupla)',
         en: 'Bring-a-Friend Duo Promo'
@@ -44,8 +44,8 @@ window.NATIVEEDGE_CONTENT = {
       },
       cta: { es: 'Consultar promo →', en: 'Ask about promo →' },
       waMessage: {
-        es: 'Hola Farren, me interesa consultar por la Promo Amigo (25% OFF arrancando de a dos).',
-        en: 'Hi Farren, I’d like to ask about the 25% OFF Bring-a-Friend duo promotion.'
+        es: 'Hola Farren, me interesa consultar por la Promo Amigo (15% OFF arrancando de a dos).',
+        en: 'Hi Farren, I’d like to ask about the 15% OFF Bring-a-Friend duo promotion.'
       }
     },
     {
