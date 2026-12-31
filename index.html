@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T3KMH47H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NativeEdge English | Clases de Inglés con Profesora Nativa en Montevideo y Online</title>
@@ -76,7 +84,7 @@
           <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
         </div>
 
-        <button type="button" class="btn btn-primary btn-sm nav-cta js-open-modal" data-i18n="nav.cta">
+        <button type="button" class="btn btn-primary btn-sm nav-cta js-open-modal" data-track-placement="header_nav" data-i18n="nav.cta">
           Contacto directo
         </button>
 
@@ -99,11 +107,11 @@
         <a href="#testimonios" class="mobile-link" data-i18n="nav.testimonials">Testimonios</a>
         <a href="#contacto" class="mobile-link" data-i18n="nav.contact">Contacto</a>
         <div class="mobile-drawer-ctas">
-          <a href="https://wa.me/59896043146" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-block js-wa-default">
+          <a href="https://wa.me/59896043146" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-block js-wa-default" data-track-placement="mobile_drawer">
             <span class="live-green-dot" aria-hidden="true"></span>
             <span>WhatsApp · 096 043 146</span>
           </a>
-          <button type="button" class="btn btn-primary btn-block js-open-modal" data-i18n="nav.cta">Contacto directo</button>
+          <button type="button" class="btn btn-primary btn-block js-open-modal" data-track-placement="mobile_drawer" data-i18n="nav.cta">Contacto directo</button>
         </div>
       </div>
     </div>
@@ -133,12 +141,13 @@
             <div class="hero-ctas">
               <a href="https://wa.me/59896043146?text=Hola%20Farren%2C%20me%20gustar%C3%ADa%20consultar%20por%20las%20clases%20de%20ingl%C3%A9s%20en%20NativeEdge."
                  target="_blank" rel="noopener noreferrer"
-                 class="btn btn-accent btn-lg js-wa-default">
+                 class="btn btn-accent btn-lg js-wa-default"
+                 data-track-placement="hero_primary">
                 <span class="live-green-dot" aria-hidden="true"></span>
                 <span data-i18n="hero.ctaWa">WhatsApp Directo</span>
               </a>
 
-              <button type="button" class="btn btn-primary btn-lg js-open-modal" data-i18n="hero.ctaModal">
+              <button type="button" class="btn btn-primary btn-lg js-open-modal" data-track-placement="hero_secondary" data-i18n="hero.ctaModal">
                 Agendar charla gratis
               </button>
             </div>
@@ -146,10 +155,10 @@
             <div class="hero-inline-contact">
               <span class="inline-item">096 043 146</span>
               <span class="inline-sep" aria-hidden="true">·</span>
-              <a href="mailto:farren@nativeedgeenglish.com" class="inline-mail">farren@nativeedgeenglish.com</a>
-              <button type="button" class="mini-copy-btn js-copy-email" data-i18n="contact.copyBtn">Copiar</button>
+              <a href="mailto:farren@nativeedgeenglish.com" class="inline-mail" data-track-placement="hero_inline">farren@nativeedgeenglish.com</a>
+              <button type="button" class="mini-copy-btn js-copy-email" data-track-placement="hero_inline" data-i18n="contact.copyBtn">Copiar</button>
               <span class="inline-sep" aria-hidden="true">·</span>
-              <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="inline-map-link">
+              <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="inline-map-link js-maps-link" data-track-placement="hero_inline">
                 <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span data-i18n="contact.mapsShort">Google Maps ↗</span>
               </a>
@@ -176,7 +185,7 @@
               <span class="pulse-dot" aria-hidden="true"></span>
               <span data-i18n="news.heading">Novedades, Promos y Próximos Inicios</span>
             </div>
-            <button type="button" class="news-dock-more js-open-modal" data-i18n="news.askBtn">Consultar disponibilidad →</button>
+            <button type="button" class="news-dock-more js-open-modal" data-track-placement="news_dock_header" data-i18n="news.askBtn">Consultar disponibilidad →</button>
           </div>
 
           <div class="news-dock-grid" id="newsGrid">
@@ -271,7 +280,7 @@
             <h2 data-i18n="testimonials.title">Lo que dicen de nosotros</h2>
           </div>
           <div class="slider-header-right">
-            <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="maps-reviews-pill">
+            <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="maps-reviews-pill js-maps-link" data-track-placement="testimonials_header">
               <span class="maps-stars" aria-hidden="true">★</span>
               <span data-i18n="testimonials.mapsLink">Perfil en Google Maps ↗</span>
             </a>
@@ -315,7 +324,7 @@
 
         <div class="contact-cards-duo">
           <a href="https://wa.me/59896043146?text=Hola%20Farren%2C%20me%20gustar%C3%ADa%20agendar%20una%20charla%20inicial%20sobre%20las%20clases%20de%20ingl%C3%A9s."
-             target="_blank" rel="noopener noreferrer" class="clean-channel-card primary-channel js-wa-default">
+             target="_blank" rel="noopener noreferrer" class="clean-channel-card primary-channel js-wa-default" data-track-placement="contact_card">
             <div>
               <span class="channel-eyebrow">
                 <span class="live-green-dot" aria-hidden="true"></span>
@@ -331,20 +340,20 @@
             <div class="min-w-0">
               <span class="channel-eyebrow" data-i18n="contact.mailEyebrow">Consultas &amp; Empresas</span>
               <strong>farren@nativeedgeenglish.com</strong>
-              <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="channel-map-link">
+              <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="channel-map-link js-maps-link" data-track-placement="contact_card">
                 <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span data-i18n="contact.mapsLocation">Montevideo, Uruguay · Ver en Google Maps ↗</span>
               </a>
             </div>
             <div class="channel-btn-pair">
-              <a href="mailto:farren@nativeedgeenglish.com" class="btn btn-outline btn-sm" data-i18n="contact.writeBtn">Escribir</a>
-              <button type="button" class="btn btn-primary btn-sm js-copy-email" data-i18n="contact.copyBtn">Copiar</button>
+              <a href="mailto:farren@nativeedgeenglish.com" class="btn btn-outline btn-sm" data-track-placement="contact_card" data-i18n="contact.writeBtn">Escribir</a>
+              <button type="button" class="btn btn-primary btn-sm js-copy-email" data-track-placement="contact_card" data-i18n="contact.copyBtn">Copiar</button>
             </div>
           </div>
         </div>
 
         <div class="contact-composer-trigger">
-          <button type="button" class="link-trigger js-open-modal" data-i18n="contact.openComposer">
+          <button type="button" class="link-trigger js-open-modal" data-track-placement="contact_composer_link" data-i18n="contact.openComposer">
             ¿Preferís armar tu mensaje por tema antes de enviar? Abrir consulta rápida →
           </button>
         </div>
@@ -363,19 +372,19 @@
         <a href="#novedades" data-i18n="nav.news">Novedades</a>
         <a href="#farren" data-i18n="nav.about">Sobre Farren</a>
         <a href="#testimonios" data-i18n="nav.testimonials">Testimonios</a>
-        <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-        <a href="mailto:farren@nativeedgeenglish.com">farren@nativeedgeenglish.com</a>
+        <a href="https://maps.app.goo.gl/Tdo1TGWwz22uYvLY7" target="_blank" rel="noopener noreferrer" class="js-maps-link" data-track-placement="footer">Google Maps ↗</a>
+        <a href="mailto:farren@nativeedgeenglish.com" data-track-placement="footer">farren@nativeedgeenglish.com</a>
       </div>
     </div>
   </footer>
 
   <!-- Persistent Floating Brand Quick-Contact Dock -->
   <div class="floating-dock" aria-label="Contacto rápido">
-    <a href="https://wa.me/59896043146" target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-accent js-wa-default">
+    <a href="https://wa.me/59896043146" target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn-accent js-wa-default" data-track-placement="floating_dock">
       <span class="live-green-dot" aria-hidden="true"></span>
       <span>WhatsApp</span>
     </a>
-    <button type="button" class="dock-btn dock-btn-ghost js-open-modal" data-i18n="dock.consult">
+    <button type="button" class="dock-btn dock-btn-ghost js-open-modal" data-track-placement="floating_dock" data-i18n="dock.consult">
       Consulta / Email
     </button>
   </div>
@@ -393,7 +402,7 @@
 
       <!-- Instant 1-Tap Channels -->
       <div class="modal-quick-row">
-        <a href="https://wa.me/59896043146" target="_blank" rel="noopener noreferrer" class="modal-quick-tile tile-navy js-wa-default">
+        <a href="https://wa.me/59896043146" target="_blank" rel="noopener noreferrer" class="modal-quick-tile tile-navy js-wa-default" data-track-placement="modal_quick_tile">
           <div class="tile-title">
             <span class="live-green-dot" aria-hidden="true"></span>
             <strong>WhatsApp</strong>
@@ -403,9 +412,9 @@
         <div class="modal-quick-tile tile-light">
           <div class="min-w-0">
             <strong>Email</strong>
-            <a href="mailto:farren@nativeedgeenglish.com" class="tile-email-text">farren@nativeedgeenglish.com</a>
+            <a href="mailto:farren@nativeedgeenglish.com" class="tile-email-text" data-track-placement="modal_quick_tile">farren@nativeedgeenglish.com</a>
           </div>
-          <button type="button" class="mini-copy-btn js-copy-email" data-i18n="contact.copyBtn">Copiar</button>
+          <button type="button" class="mini-copy-btn js-copy-email" data-track-placement="modal_quick_tile" data-i18n="contact.copyBtn">Copiar</button>
         </div>
       </div>
 
@@ -444,7 +453,7 @@
     </div>
   </div>
 
-  <script src="./content.js"></script>
-  <script src="./script.js"></script>
+  <script src="./content.js?v=2"></script>
+  <script src="./script.js?v=2"></script>
 </body>
 </html>

@@ -171,6 +171,27 @@ const AUTO_ROTATE_MS = 6000;
     yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
   }
 
+  // Google Analytics 4 initialization & safe custom event helper
+  (function initAnalytics() {
+    const gaId = (window.NATIVEEDGE_CONTENT && window.NATIVEEDGE_CONTENT.gaMeasurementId || '').trim();
+    if (!gaId || !/^G-[A-Z0-9]+$/i.test(gaId) || typeof window.gtag === 'function') return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(s);
+  })();
+
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', eventName, Object.assign({ language: currentLang }, params || {}));
+    } catch (_) {}
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -192,13 +213,15 @@ const AUTO_ROTATE_MS = 6000;
           : (item.accent === 'blue' ? 'pill-blue' : 'pill-slate');
         const waText = item.waMessage[lang] || item.waMessage.es;
         const waHref = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(waText)}`;
+        const titleText = item.title[lang] || item.title.es;
         return `
-          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="news-tile">
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="news-tile"
+             data-promo-id="${escapeHtml(item.id)}" data-promo-title="${escapeHtml(titleText)}">
             <div>
               <div class="news-tile-top">
                 <span class="news-pill ${pillClass}">${escapeHtml(item.badge[lang] || item.badge.es)}</span>
               </div>
-              <h3>${escapeHtml(item.title[lang] || item.title.es)}</h3>
+              <h3>${escapeHtml(titleText)}</h3>
               <p>${escapeHtml(item.summary[lang] || item.summary.es)}</p>
             </div>
             <span class="news-tile-cta">${escapeHtml(item.cta[lang] || item.cta.es)}</span>
@@ -207,16 +230,34 @@ const AUTO_ROTATE_MS = 6000;
       }).join('');
     }
 
+    if (newsGrid) {
+      newsGrid.querySelectorAll('.news-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const promoId = tile.getAttribute('data-promo-id') || 'news_card';
+          const promoTitle = tile.getAttribute('data-promo-title') || '';
+          trackEvent('promo_click', { promo_id: promoId, promo_title: promoTitle });
+          trackEvent('whatsapp_click', { placement: 'news_dock', topic: promoId });
+          trackEvent('generate_lead', { method: 'whatsapp', placement: 'news_dock', topic: promoId });
+        });
+      });
+    }
+
     const companiesRow = document.getElementById('companiesRow');
     if (companiesRow && Array.isArray(content.companies)) {
       companiesRow.innerHTML = content.companies.map((c) => {
         const h = Number(c.height) || 36;
         return `
-          <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="partner-logo-link" aria-label="${escapeHtml(c.name)}">
+          <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="partner-logo-link" data-company-name="${escapeHtml(c.name)}" aria-label="${escapeHtml(c.name)}">
             <img src="${escapeHtml(c.logo)}" alt="${escapeHtml(c.name)}" style="height:${h}px">
           </a>
         `;
       }).join('');
+
+      companiesRow.querySelectorAll('.partner-logo-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          trackEvent('partner_logo_click', { company_name: link.getAttribute('data-company-name') || '' });
+        });
+      });
     }
   }
 
@@ -361,7 +402,13 @@ const AUTO_ROTATE_MS = 6000;
   restartQuoteTimer();
 
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-    btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang-btn')));
+    btn.addEventListener('click', () => {
+      const nextLang = btn.getAttribute('data-lang-btn');
+      if (nextLang && nextLang !== currentLang) {
+        applyLanguage(nextLang);
+        trackEvent('language_switch', { selected_language: nextLang });
+      }
+    });
   });
 
   // Mobile Menu
@@ -407,7 +454,34 @@ const AUTO_ROTATE_MS = 6000;
 
   document.querySelectorAll('.js-open-modal').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      openModal(trigger.getAttribute('data-goal'));
+      const goal = trigger.getAttribute('data-goal') || '';
+      const placement = trigger.getAttribute('data-track-placement') || (goal ? `format_capsule_${goal}` : 'button');
+      openModal(goal);
+      trackEvent('open_contact_modal', { placement, topic: goal || 'general' });
+    });
+  });
+
+  // Track direct WhatsApp links, direct mailto links, and Google Maps links
+  document.querySelectorAll('.js-wa-default').forEach((waLink) => {
+    waLink.addEventListener('click', () => {
+      const placement = waLink.getAttribute('data-track-placement') || 'direct_link';
+      trackEvent('whatsapp_click', { placement, topic: 'general' });
+      trackEvent('generate_lead', { method: 'whatsapp', placement, topic: 'general' });
+    });
+  });
+
+  document.querySelectorAll('a[href^="mailto:"]').forEach((mailLink) => {
+    mailLink.addEventListener('click', () => {
+      const placement = mailLink.getAttribute('data-track-placement') || 'mailto_link';
+      trackEvent('email_action', { action_type: 'mailto', placement });
+      trackEvent('generate_lead', { method: 'email', placement, topic: 'general' });
+    });
+  });
+
+  document.querySelectorAll('.js-maps-link').forEach((mapLink) => {
+    mapLink.addEventListener('click', () => {
+      const placement = mapLink.getAttribute('data-track-placement') || 'maps_link';
+      trackEvent('maps_click', { placement });
     });
   });
 
@@ -426,6 +500,8 @@ const AUTO_ROTATE_MS = 6000;
   // 1-Click Copy Email
   document.querySelectorAll('.js-copy-email').forEach((copyBtn) => {
     copyBtn.addEventListener('click', async () => {
+      const placement = copyBtn.getAttribute('data-track-placement') || 'copy_button';
+      trackEvent('email_action', { action_type: 'copy_clipboard', placement });
       try {
         await navigator.clipboard.writeText(CONTACT_EMAIL);
         copyBtn.textContent = I18N[currentLang]['contact.copiedBtn'];
@@ -472,6 +548,9 @@ const AUTO_ROTATE_MS = 6000;
   const sendWaBtn = document.getElementById('sendWhatsAppBtn');
   if (sendWaBtn) {
     sendWaBtn.addEventListener('click', () => {
+      const topic = goalSelect ? goalSelect.value : 'general';
+      trackEvent('whatsapp_click', { placement: 'modal_composer', topic });
+      trackEvent('generate_lead', { method: 'whatsapp', placement: 'modal_composer', topic });
       const { body } = composeInquiry();
       window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');
     });
@@ -480,6 +559,9 @@ const AUTO_ROTATE_MS = 6000;
   const sendEmailBtn = document.getElementById('sendEmailBtn');
   if (sendEmailBtn) {
     sendEmailBtn.addEventListener('click', () => {
+      const topic = goalSelect ? goalSelect.value : 'general';
+      trackEvent('email_action', { action_type: 'modal_composer', placement: 'modal_composer', topic });
+      trackEvent('generate_lead', { method: 'email', placement: 'modal_composer', topic });
       const { subject, body } = composeInquiry();
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });

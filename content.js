@@ -7,6 +7,9 @@
    ========================================================================== */
 
 window.NATIVEEDGE_CONTENT = {
+  // Google Analytics 4 Measurement ID (served via Google Tag GTM-T3KMH47H in index.html)
+  gaMeasurementId: 'G-P91BN7NH0C',
+
   // Docked 3-card "News, Promotions & Start Dates" bar at the bottom of Screen 1
   news: [
     {
